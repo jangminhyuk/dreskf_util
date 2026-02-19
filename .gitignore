@@ -9,5 +9,21 @@ ros_ws/devel
 3_scripts/survey/__pycache__/
 
 dataset.zip
+dataset.7z
 
 dataset/
+
+# ROS2 workspace build artifacts
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+
+# C++ build artifacts
+scripts/drekf_cpp/build/
+
+# Large output directories
+results/
+log/
+
+# External tools
+ov_eval/

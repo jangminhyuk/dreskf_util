@@ -23,6 +23,8 @@ class ESKF:
         # external calibration: translation vector from the quadcopter to UWB tag
         self.t_uv = np.array([-0.01245, 0.00127, 0.0908]).reshape(-1,1) 
 
+        self.nis_log = []  # list of (timestep_index, nis_value, dof)
+
         self.f = np.zeros((K, 3))
         self.omega = np.zeros((K,3))
         self.q_list = np.zeros((K,4))    # quaternion list
@@ -155,6 +157,9 @@ class ESKF:
 
         # -------------------- Statistical Validation -------------------- #
         if d_m < 5:
+            # NIS = err^2 / S  where S = M (innovation covariance), dof = 1 (scalar)
+            nis_value = float(err_uwb**2 / M)
+            self.nis_log.append((k, nis_value, 1))
             # Kk is 9 x 1
             Kk = (self.Ppr[k].dot(G.T) / M).reshape(-1,1)           # in scalar case
             # update the posterios covariance matrix for error states
